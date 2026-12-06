@@ -97,48 +97,49 @@ nice_view_spi: &spi0 { cs-gpios = <&pro_micro 4 GPIO_ACTIVE_HIGH>; };
     macros {
         /* ---- Layer switching with lighting ----
            Base layer = rainbow swirl; every other layer = solid color.
-           All brightness values are the same (LAYER_BRT) so it doesn't jump. */
+           All brightness values are the same (LAYER_BRT) so it doesn't jump.
+           20 ms gaps give the right half time to receive each lighting command. */
         tl0: tl0 {
-            compatible = "zmk,behavior-macro"; CELLS0; wait-ms = <0>; tap-ms = <0>;
+            compatible = "zmk,behavior-macro"; CELLS0; wait-ms = <20>; tap-ms = <20>;
             bindings = <&macro_tap &to 0 &rgb_ug RGB_EFS_CMD 3>;
         };
         tl1: tl1 {  /* Num - magenta */
-            compatible = "zmk,behavior-macro"; CELLS0; wait-ms = <0>; tap-ms = <0>;
+            compatible = "zmk,behavior-macro"; CELLS0; wait-ms = <20>; tap-ms = <20>;
             bindings = <&macro_tap &to 1 &rgb_ug RGB_EFS_CMD 0 &rgb_ug RGB_COLOR_HSB(300,100,LAYER_BRT)>;
         };
         tl2: tl2 {  /* Mouse - green */
-            compatible = "zmk,behavior-macro"; CELLS0; wait-ms = <0>; tap-ms = <0>;
+            compatible = "zmk,behavior-macro"; CELLS0; wait-ms = <20>; tap-ms = <20>;
             bindings = <&macro_tap &to 2 &rgb_ug RGB_EFS_CMD 0 &rgb_ug RGB_COLOR_HSB(120,100,LAYER_BRT)>;
         };
         tl3: tl3 {  /* Nav - orange */
-            compatible = "zmk,behavior-macro"; CELLS0; wait-ms = <0>; tap-ms = <0>;
+            compatible = "zmk,behavior-macro"; CELLS0; wait-ms = <20>; tap-ms = <20>;
             bindings = <&macro_tap &to 3 &rgb_ug RGB_EFS_CMD 0 &rgb_ug RGB_COLOR_HSB(30,100,LAYER_BRT)>;
         };
         tl4: tl4 {  /* Colemak - cyan */
-            compatible = "zmk,behavior-macro"; CELLS0; wait-ms = <0>; tap-ms = <0>;
+            compatible = "zmk,behavior-macro"; CELLS0; wait-ms = <20>; tap-ms = <20>;
             bindings = <&macro_tap &to 4 &rgb_ug RGB_EFS_CMD 0 &rgb_ug RGB_COLOR_HSB(180,100,LAYER_BRT)>;
         };
         tl5: tl5 {  /* Std - yellow */
-            compatible = "zmk,behavior-macro"; CELLS0; wait-ms = <0>; tap-ms = <0>;
+            compatible = "zmk,behavior-macro"; CELLS0; wait-ms = <20>; tap-ms = <20>;
             bindings = <&macro_tap &to 5 &rgb_ug RGB_EFS_CMD 0 &rgb_ug RGB_COLOR_HSB(60,100,LAYER_BRT)>;
         };
         tl6: tl6 {  /* NumL - blue */
-            compatible = "zmk,behavior-macro"; CELLS0; wait-ms = <0>; tap-ms = <0>;
+            compatible = "zmk,behavior-macro"; CELLS0; wait-ms = <20>; tap-ms = <20>;
             bindings = <&macro_tap &to 6 &rgb_ug RGB_EFS_CMD 0 &rgb_ug RGB_COLOR_HSB(240,100,LAYER_BRT)>;
         };
         tl7: tl7 {  /* Sym - red */
-            compatible = "zmk,behavior-macro"; CELLS0; wait-ms = <0>; tap-ms = <0>;
+            compatible = "zmk,behavior-macro"; CELLS0; wait-ms = <20>; tap-ms = <20>;
             bindings = <&macro_tap &to 7 &rgb_ug RGB_EFS_CMD 0 &rgb_ug RGB_COLOR_HSB(0,100,LAYER_BRT)>;
         };
         tl8: tl8 {  /* NumR - white */
-            compatible = "zmk,behavior-macro"; CELLS0; wait-ms = <0>; tap-ms = <0>;
+            compatible = "zmk,behavior-macro"; CELLS0; wait-ms = <20>; tap-ms = <20>;
             bindings = <&macro_tap &to 8 &rgb_ug RGB_EFS_CMD 0 &rgb_ug RGB_COLOR_HSB(0,0,LAYER_BRT)>;
         };
         /* hold = Num layer (magenta) while held, back to base rainbow on release */
         ml1: ml1 {
-            compatible = "zmk,behavior-macro"; CELLS0; wait-ms = <0>; tap-ms = <0>;
-            bindings = <&macro_tap &rgb_ug RGB_EFS_CMD 0 &rgb_ug RGB_COLOR_HSB(300,100,LAYER_BRT)>,
-                       <&macro_press &mo 1>,
+            compatible = "zmk,behavior-macro"; CELLS0; wait-ms = <20>; tap-ms = <20>;
+            bindings = <&macro_press &mo 1>,
+                       <&macro_tap &rgb_ug RGB_EFS_CMD 0 &rgb_ug RGB_COLOR_HSB(300,100,LAYER_BRT)>,
                        <&macro_pause_for_release>,
                        <&macro_release &mo 1>,
                        <&macro_tap &rgb_ug RGB_EFS_CMD 3>;
@@ -403,6 +404,4 @@ nice_view_spi: &spi0 { cs-gpios = <&pro_micro 4 GPIO_ACTIVE_HIGH>; };
         extra_3 { status = "reserved"; };
     };
 };
-
-
 
