@@ -322,10 +322,10 @@ nice_view_spi: &spi0 { cs-gpios = <&pro_micro 4 GPIO_ACTIVE_HIGH>; };
                Added (not on Voyager): bootloader on each half; Bluetooth on the LEFT half
                (slot keys light up blue/yellow/red for connection status). */
             bindings = <
-&rgb_ug RGB_SPI  &trans        &kp PG_UP        &kp UP           &kp PG_DN  &trans                    &none         &kp AMPS       &none            &none           &none      &bootloader
-&rgb_ug RGB_SPD  &bootloader   &kp LEFT         &kp DOWN         &kp RIGHT  &bt BT_CLR                &none         &ht LGUI DLLR  &ht LSHFT PRCNT  &ht LALT CARET  &kp LCTRL  &none
-&rgb_ug RGB_TOG  &ind_bat      &rgb_ug RGB_BRD  &rgb_ug RGB_BRI  &kp RALT   &rgb_ug RGB_EFS_CMD 0     &out OUT_TOG  &kp EXCL       &kp AT           &kp HASH        &none      &kp LSHFT
-&rgb_ug RGB_EFF  &bt BT_SEL 0  &bt BT_SEL 1     &bt BT_SEL 2     &trans     &trans                    &trans        &trans         &trans           &trans          &trans     &tl0
+&rgb_ug RGB_SPI  &trans        &kp PG_UP        &kp UP           &kp PG_DN     &trans                    &none         &kp AMPS       &none            &none           &none      &bootloader
+&rgb_ug RGB_SPD  &bootloader   &kp LEFT         &kp DOWN         &kp RIGHT     &bt BT_CLR                &none         &ht LGUI DLLR  &ht LSHFT PRCNT  &ht LALT CARET  &kp LCTRL  &none
+&rgb_ug RGB_TOG  &ind_bat      &rgb_ug RGB_BRD  &rgb_ug RGB_BRI  &kp RALT      &rgb_ug RGB_EFS_CMD 0     &out OUT_TOG  &kp EXCL       &kp AT           &kp HASH        &none      &kp LSHFT
+&rgb_ug RGB_EFF  &bt BT_SEL 0  &bt BT_SEL 1     &bt BT_SEL 2     &bt BT_SEL 3  &bt BT_SEL 4              &trans        &trans         &trans           &trans          &trans     &tl0
         &trans  &tl0  &trans  &tl0     &trans  &trans  &trans  &trans
             >;
 
@@ -403,4 +403,6 @@ nice_view_spi: &spi0 { cs-gpios = <&pro_micro 4 GPIO_ACTIVE_HIGH>; };
         extra_3 { status = "reserved"; };
     };
 };
+
+
 
