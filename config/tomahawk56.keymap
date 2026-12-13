@@ -15,9 +15,9 @@
  * 52 = R thumb (lower/inner)    53 = R thumb (upper/outer)
  * 54 = R index bottom           55 = R middle-finger bottom
  *
- * Voyager thumb keys sit on the exterior two thumb keys of each side
- * (48 49 | 54 55) and are duplicated on the angled keys (50 51 | 52 53),
- * on every layer:  48 = 50, 49 = 51, 54 = 52, 55 = 53
+ * Angled thumb keys (50 51 | 52 53) = Voyager thumb keys.
+ * Extra bottom keys (tap / hold), same on every layer:
+ *   48 Esc / Ctrl   49 Tab / Win   54 Enter / Shift   55 Delete / Alt
  */
 
 #include <behaviors.dtsi>
@@ -100,6 +100,7 @@ nice_view_spi: &spi0 { cs-gpios = <&pro_micro 4 GPIO_ACTIVE_HIGH>; };
 #define HDN_ht "Hold-tap"
 #define HDN_ht_fast "Hold-tap (fast)"
 #define HDN_ht_slow "Hold-tap (slow)"
+#define HDN_ht_thumb "Thumb hold-tap"
 #define HDN_ht_to0 "Tap key / hold Base"
 #define HDN_lt1 "Num layer"
 #define HDN_tdh "Tap-dance hold"
@@ -255,6 +256,7 @@ nice_view_spi: &spi0 { cs-gpios = <&pro_micro 4 GPIO_ACTIVE_HIGH>; };
         HT(ht,      &kp, &kp, 175)
         HT(ht_fast, &kp, &kp, 150)   /* Shift/Caps, Backspace/Delete */
         HT(ht_slow, &kp, &kp, 250)   /* Tab/Pause on NUM layer */
+        HT(ht_thumb, &kp, &kp, 200)  /* extra thumb keys: Esc/Ctrl, Tab/Win, Enter/Shift, Del/Alt */
         HT(ht_to0,  &tl0, &kp, 175)  /* tap Enter, hold -> base layer */
         HT(lt1,     &ml1, &tl1, 250) /* TT(1): hold = Num while held, tap = go to Num */
 
@@ -361,7 +363,7 @@ nice_view_spi: &spi0 { cs-gpios = <&pro_micro 4 GPIO_ACTIVE_HIGH>; };
 &ht LGUI TAB         &as_slow LS(Q) Q  &as_slow LS(W) W  &as LS(E) E  &as LS(R) R  &as LS(T) T     &as LS(Y) Y  &as LS(U) U  &as LS(I) I  &as_slow LS(O) O  &as_slow LS(P) P  &ht PIPE BSLH
 &ht_fast LSHFT CAPS  &as_slow LS(A) A  &as_slow LS(S) S  &as LS(D) D  &as LS(F) F  &as LS(G) G     &as LS(H) H  &as LS(J) J  &as LS(K) K  &as_slow LS(L) L  &td14             &td15
 &kp LCTRL            &as_slow LS(Z) Z  &as_slow LS(X) X  &td5         &td6         &as LS(B) B     &as LS(N) N  &as LS(M) M  &td16        &td17             &ht QMARK SLASH   &td18
-        &td7  &lt1 0 0  &td7  &lt1 0 0     &ht_fast DEL BSPC  &kp SPACE  &ht_fast DEL BSPC  &kp SPACE
+        &ht_thumb LCTRL ESC  &ht_thumb LGUI TAB  &td7  &lt1 0 0     &ht_fast DEL BSPC  &kp SPACE  &ht_thumb RSHFT RET  &ht_thumb LALT DEL
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
@@ -376,7 +378,7 @@ nice_view_spi: &spi0 { cs-gpios = <&pro_micro 4 GPIO_ACTIVE_HIGH>; };
 &ht_slow PAUSE_BREAK TAB  &trans  &kp LEFT    &kp UP    &kp RIGHT        &kp KP_PLUS      &kp KP_N7  &kp KP_N8  &kp KP_N9  &kp KP_MINUS  &kp PG_UP      &kp F12
 &ht LSHFT KP_NUMLOCK      &trans  &trans      &kp DOWN  &kp KP_MULTIPLY  &kp KP_MINUS     &kp KP_N4  &kp KP_N5  &kp KP_N6  &kp KP_PLUS   &kp PG_DN      &as_slow LS(EQUAL) EQUAL
 &trans                    &trans  &ht LBKT X  &td24     &td25            &ht RBRC B       &kp KP_N1  &kp KP_N2  &kp KP_N3  &kp KP_DOT    &kp KP_DIVIDE  &kp RET
-        &trans  &tl0  &trans  &tl0     &trans  &kp KP_N0  &trans  &kp KP_N0
+        &trans  &trans  &trans  &tl0     &trans  &kp KP_N0  &trans  &trans
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
@@ -389,7 +391,7 @@ nice_view_spi: &spi0 { cs-gpios = <&pro_micro 4 GPIO_ACTIVE_HIGH>; };
 &none            &msc SCRL_LEFT  &mmv MOVE_LEFT  &mmv MOVE_UP    &mmv MOVE_RIGHT  &msc SCRL_RIGHT     &none  &kp C_PP    &kp C_VOL_DN  &kp C_VOL_UP  &kp C_MUTE  &none
 &trans           &none           &none           &mmv MOVE_DOWN  &none            &none               &none  &kp C_PREV  &kp C_NEXT    &none         &none       &none
 &trans           &trans          &trans          &msc SCRL_DOWN  &mkp RCLK        &mkp LCLK           &td31  &kp RSHFT   &trans        &trans        &trans      &tl0
-        &trans  &td30  &trans  &td30     &trans  &trans  &trans  &trans
+        &trans  &trans  &trans  &td30     &trans  &trans  &trans  &trans
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
@@ -406,7 +408,7 @@ nice_view_spi: &spi0 { cs-gpios = <&pro_micro 4 GPIO_ACTIVE_HIGH>; };
 &rgb_ug RGB_SPD  &bootloader   &kp LEFT         &kp DOWN         &kp RIGHT     &bt BT_CLR                &none         &ht LGUI DLLR  &ht LSHFT PRCNT  &ht LALT CARET  &kp LCTRL  &none
 &rgb_ug RGB_TOG  &ind_bat      &rgb_ug RGB_BRD  &rgb_ug RGB_BRI  &kp RALT      &rgb_ug RGB_EFS_CMD 0     &out OUT_TOG  &kp EXCL       &kp AT           &kp HASH        &none      &kp LSHFT
 &rgb_ug RGB_EFF  &bt BT_SEL 0  &bt BT_SEL 1     &bt BT_SEL 2     &bt BT_SEL 3  &bt BT_SEL 4              &trans        &trans         &trans           &trans          &trans     &tl0
-        &trans  &tl0  &trans  &tl0     &trans  &trans  &trans  &trans
+        &trans  &trans  &trans  &tl0     &trans  &trans  &trans  &trans
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
@@ -419,7 +421,7 @@ nice_view_spi: &spi0 { cs-gpios = <&pro_micro 4 GPIO_ACTIVE_HIGH>; };
 &trans  &as_slow LS(Q) Q  &as_slow LS(W) W  &as LS(F) F  &as LS(P) P  &as LS(B) B     &as LS(J) J  &as LS(L) L  &as LS(U) U          &as_slow LS(Y) Y      &trans                    &trans
 &trans  &as_slow LS(A) A  &as_slow LS(R) R  &as LS(S) S  &as LS(T) T  &as LS(G) G     &as LS(M) M  &as LS(N) N  &as LS(E) E          &as_slow LS(I) I      &as_slow LS(O) O          &trans
 &trans  &as_slow LS(Z) Z  &as_slow LS(X) X  &as LS(C) C  &as LS(D) D  &as LS(V) V     &as LS(K) K  &as LS(H) H  &as LS(COMMA) COMMA  &as_slow LS(DOT) DOT  &as_slow LS(SLASH) SLASH  &trans
-        &trans  &tl0  &trans  &tl0     &trans  &trans  &trans  &trans
+        &trans  &trans  &trans  &tl0     &trans  &trans  &trans  &trans
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
@@ -432,7 +434,7 @@ nice_view_spi: &spi0 { cs-gpios = <&pro_micro 4 GPIO_ACTIVE_HIGH>; };
 &caps_word      &as_slow LS(Q) Q    &as_slow LS(W) W    &as LS(E) E    &as LS(R) R    &as LS(T) T       &as LS(Y) Y    &as LS(U) U    &as LS(I) I          &as_slow LS(O) O      &as_slow LS(P) P        &as_slow LS(BSLH) BSLH
 &ht LSHFT BSPC  &as_slow LS(A) A    &as_slow LS(S) S    &as LS(D) D    &as LS(F) F    &as LS(G) G       &as LS(H) H    &as LS(J) J    &as LS(K) K          &as_slow LS(L) L      &as_slow LS(SEMI) SEMI  &ht RSHFT SQT
 &kp LGUI        &ht LALT Z          &as_slow LS(X) X    &as LS(C) C    &as LS(V) V    &as LS(B) B       &as LS(N) N    &as LS(M) M    &as LS(COMMA) COMMA  &as_slow LS(DOT) DOT  &ht RALT SLASH          &ht_to0 0 RET
-        &trans  &ht LCTRL TAB  &trans  &ht LCTRL TAB     &ht LSHFT BSPC  &kp SPACE  &ht LSHFT BSPC  &kp SPACE
+        &trans  &trans  &trans  &ht LCTRL TAB     &ht LSHFT BSPC  &kp SPACE  &trans  &trans
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
@@ -445,7 +447,7 @@ nice_view_spi: &spi0 { cs-gpios = <&pro_micro 4 GPIO_ACTIVE_HIGH>; };
 &trans  &trans  &trans  &kp KP_N9  &kp KP_N8  &kp KP_N7     &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &kp KP_N6  &kp KP_N5  &kp KP_N4     &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &kp KP_N3  &kp KP_N2  &kp KP_N1     &trans  &trans  &trans  &trans  &trans  &trans
-        &kp KP_N0  &trans  &kp KP_N0  &trans     &trans  &trans  &trans  &trans
+        &trans  &trans  &kp KP_N0  &trans     &trans  &trans  &trans  &trans
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
@@ -458,7 +460,7 @@ nice_view_spi: &spi0 { cs-gpios = <&pro_micro 4 GPIO_ACTIVE_HIGH>; };
 &as_slow LS(GRAVE) GRAVE  &kp EXCL   &kp AT                  &kp HASH           &kp DLLR  &kp PRCNT     &as LS(N7) N7  &as LS(N8) N8  &as LS(N9) N9  &as_slow LS(MINUS) MINUS  &as_slow LS(SLASH) SLASH  &kp F12
 &trans                    &kp CARET  &kp AMPS                &kp ASTRK          &kp LPAR  &kp RPAR      &as LS(N4) N4  &as LS(N5) N5  &as LS(N6) N6  &kp PLUS                  &kp ASTRK                 &kp BSPC
 &trans                    &trans     &as_slow LS(LBKT) LBKT  &as LS(RBKT) RBKT  &kp LBRC  &kp RBRC      &as LS(N1) N1  &as LS(N2) N2  &as LS(N3) N3  &as_slow LS(DOT) DOT      &as_slow LS(EQUAL) EQUAL  &kp RET
-        &trans  &trans  &trans  &trans     &trans  &as LS(N0) N0  &trans  &as LS(N0) N0
+        &trans  &trans  &trans  &trans     &trans  &as LS(N0) N0  &trans  &trans
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
@@ -471,7 +473,7 @@ nice_view_spi: &spi0 { cs-gpios = <&pro_micro 4 GPIO_ACTIVE_HIGH>; };
 &trans  &trans  &trans  &kp KP_DIVIDE    &none   &kp KP_PLUS      &kp KP_N7  &kp KP_N8  &kp KP_N9  &trans           &trans         &trans
 &trans  &trans  &trans  &kp KP_MULTIPLY  &none   &kp KP_MINUS     &kp KP_N4  &kp KP_N5  &kp KP_N6  &kp KP_MULTIPLY  &trans         &as_slow LS(EQUAL) EQUAL
 &trans  &trans  &trans  &trans           &trans  &trans           &kp KP_N1  &kp KP_N2  &kp KP_N3  &kp KP_DOT       &kp KP_DIVIDE  &td35
-        &trans  &tl0  &trans  &tl0     &trans  &kp KP_N0  &trans  &kp KP_N0
+        &trans  &trans  &trans  &tl0     &trans  &kp KP_N0  &trans  &trans
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
