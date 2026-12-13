@@ -1,0 +1,5 @@
+description: Set underglow hue and saturation while keeping the current brightness
+
+compatible: "zmk,behavior-rgb-layer-color"
+
+include: two_param.yaml

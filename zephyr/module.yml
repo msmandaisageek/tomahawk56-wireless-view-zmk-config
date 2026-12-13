@@ -1,0 +1,6 @@
+name: tomahawk56-layer-color
+build:
+  cmake: .
+  kconfig: Kconfig
+  settings:
+    dts_root: .
