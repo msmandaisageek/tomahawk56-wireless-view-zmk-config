@@ -135,7 +135,7 @@ nice_view_spi: &spi0 { cs-gpios = <&pro_micro 4 GPIO_ACTIVE_HIGH>; };
 #define TDN_td12 "0 / ) · 2× F10 / F11"
 #define TDN_td13 "- / _ · 2× ^ / ="
 #define TDN_td14 ": · 2× :: / ;"
-#define TDN_td15 "' / R Shift · 2× \""
+#define TDN_td15 "’ / R Shift · 2× ”"
 #define TDN_td16 ", · 2× ,, / <"
 #define TDN_td17 ". · 2× .. / >"
 #define TDN_td18 "Enter · 2× Enter ×2 / → Num"
