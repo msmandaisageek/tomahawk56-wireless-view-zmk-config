@@ -18,6 +18,8 @@
  * Angled thumb keys (50 51 | 52 53) = Voyager thumb keys.
  * Extra bottom keys (tap / hold), same on every layer:
  *   48 Esc / Ctrl   49 Tab / Win   54 Enter / Shift   55 Delete / Alt
+ * On Num (layer 1) instead:
+ *   48 tap go to Nav / hold Nav   49 Tab / Pause-Break   54 End / Shift   55 Home / Alt
  */
 
 #include <behaviors.dtsi>
@@ -101,6 +103,7 @@ nice_view_spi: &spi0 { cs-gpios = <&pro_micro 4 GPIO_ACTIVE_HIGH>; };
 #define HDN_ht_fast "Hold-tap (fast)"
 #define HDN_ht_slow "Hold-tap (slow)"
 #define HDN_ht_thumb "Thumb hold-tap"
+#define HDN_ht_l3 "Nav: tap go / hold"
 #define HDN_ht_to0 "Tap key / hold Base"
 #define HDN_lt1 "Num layer"
 #define HDN_tdh "Tap-dance hold"
@@ -202,6 +205,15 @@ nice_view_spi: &spi0 { cs-gpios = <&pro_micro 4 GPIO_ACTIVE_HIGH>; };
             compatible = "zmk,behavior-macro"; display-name = "→ NumR"; CELLS0; wait-ms = <20>; tap-ms = <20>;
             bindings = <&macro_tap &to 8 &rgb_ug RGB_ON &rgb_ug RGB_EFS_CMD 0 &rgb_lc 0 0>;
         };
+        /* from Num: hold = Nav (orange) while held, back to Num (magenta) on release */
+        ml3n: ml3n {
+            compatible = "zmk,behavior-macro"; CELLS0; wait-ms = <20>; tap-ms = <20>; display-name = "Hold for Nav";
+            bindings = <&macro_press &mo 3>,
+                       <&macro_tap &rgb_ug RGB_ON &rgb_ug RGB_EFS_CMD 0 &rgb_lc 30 100>,
+                       <&macro_pause_for_release>,
+                       <&macro_release &mo 3>,
+                       <&macro_tap &rgb_ug RGB_ON &rgb_ug RGB_EFS_CMD 0 &rgb_lc 300 100>;
+        };
         /* hold = Num layer (magenta) while held, back to base rainbow on release */
         ml1: ml1 {
             compatible = "zmk,behavior-macro"; display-name = "Hold for Num"; CELLS0; wait-ms = <20>; tap-ms = <20>;
@@ -256,6 +268,7 @@ nice_view_spi: &spi0 { cs-gpios = <&pro_micro 4 GPIO_ACTIVE_HIGH>; };
         HT(ht,      &kp, &kp, 175)
         HT(ht_fast, &kp, &kp, 150)   /* Shift/Caps, Backspace/Delete */
         HT(ht_slow, &kp, &kp, 250)   /* Tab/Pause on NUM layer */
+        HT(ht_l3,   &ml3n, &tl3, 200) /* Num layer extra thumb: tap = go to Nav, hold = Nav while held */
         HT(ht_thumb, &kp, &kp, 200)  /* extra thumb keys: Esc/Ctrl, Tab/Win, Enter/Shift, Del/Alt */
         HT(ht_to0,  &tl0, &kp, 175)  /* tap Enter, hold -> base layer */
         HT(lt1,     &ml1, &tl1, 250) /* TT(1): hold = Num while held, tap = go to Num */
@@ -378,7 +391,7 @@ nice_view_spi: &spi0 { cs-gpios = <&pro_micro 4 GPIO_ACTIVE_HIGH>; };
 &ht_slow PAUSE_BREAK TAB  &trans  &kp LEFT    &kp UP    &kp RIGHT        &kp KP_PLUS      &kp KP_N7  &kp KP_N8  &kp KP_N9  &kp KP_MINUS  &kp PG_UP      &kp F12
 &ht LSHFT KP_NUMLOCK      &trans  &trans      &kp DOWN  &kp KP_MULTIPLY  &kp KP_MINUS     &kp KP_N4  &kp KP_N5  &kp KP_N6  &kp KP_PLUS   &kp PG_DN      &as_slow LS(EQUAL) EQUAL
 &trans                    &trans  &ht LBKT X  &td24     &td25            &ht RBRC B       &kp KP_N1  &kp KP_N2  &kp KP_N3  &kp KP_DOT    &kp KP_DIVIDE  &kp RET
-        &trans  &trans  &trans  &tl0     &trans  &kp KP_N0  &trans  &trans
+        &ht_l3 0 0  &ht_thumb PAUSE_BREAK TAB  &trans  &tl0     &trans  &kp KP_N0  &ht_thumb RSHFT END  &ht_thumb LALT HOME
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
